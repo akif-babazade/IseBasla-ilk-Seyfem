@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İşə Başla — Təcrübəsiz iş elanları</title>
+  <meta name="description" content="Təcrübə tələb etməyən iş elanları bütün Azərbaycan üzrə: satış, xidmət, anbar, call-mərkəz, təcrübə proqramları. Pulsuz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== BAŞLIQ ===== -->
+  <header class="top">
+    <div class="wrap top__in">
+      <a href="#" class="logo" aria-label="İşə Başla — ana səhifə"><span class="logo__pin"></span><span>İşə <b>Başla</b></span></a>
+      <nav class="nav" aria-label="Əsas menyu">
+        <a href="#elanlar">Elanlar</a>
+        <a href="#meslehetler">Məsləhətlər</a>
+        <a href="#haqqinda">Haqqında</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== GİRİŞ VƏ AXTARIŞ ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="bismillah">
+        <p class="bismillah__word">Bismillah</p>
+        <p class="bismillah__line">Bu sayt ehtiyacı olanlara ilk işi tapmaqda kömək üçün yaradılıb.</p>
+      </div>
+      <h1>İlk işini burada tap</h1>
+      <p class="hero__lead">Təcrübə tələb etməyən və ya az təcrübə istəyən iş elanları — bütün Azərbaycan üzrə, tamamilə pulsuz.</p>
+
+      <form class="search" id="searchForm" role="search">
+        <label class="sr" for="q">Vəzifə, şirkət və ya söz</label>
+        <input id="q" type="search" placeholder="Məsələn: kassir, satış, anbar…" autocomplete="off" enterkeyhint="search">
+        <label class="sr" for="city">Şəhər</label>
+        <select id="city"></select>
+        <button type="submit" class="btn btn--big">Axtar</button>
+      </form>
+
+      <p class="hero__stats" id="stats"></p>
+    </div>
+  </section>
+
+  <!-- ===== ELAN LÖVHƏSİ ===== -->
+  <main class="board" id="elanlar">
+    <div class="wrap">
+
+      <div class="filters">
+        <div class="chips" id="sectors" aria-label="Sahələr"></div>
+        <div class="row">
+          <label class="sr" for="type">İş növü</label>
+          <select id="type">
+            <option value="">Bütün iş növləri</option>
+            <option>Tam ştat</option>
+            <option>Yarım ştat</option>
+            <option>Növbəli</option>
+            <option>Təcrübə proqramı</option>
+          </select>
+          <label class="sr" for="sort">Sıralama</label>
+          <select id="sort">
+            <option value="new">Ən yeni elanlar</option>
+            <option value="deadline">Son tarixi yaxın olanlar</option>
+          </select>
+          <label class="toggle"><input type="checkbox" id="noExp"> Yalnız təcrübə tələb etməyənlər</label>
+          <button type="button" class="link" id="reset" hidden>Filtrləri sıfırla</button>
+        </div>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+
+      <!-- Elan kartları JavaScript ilə doldurulur -->
+      <div class="notices" id="list"></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty__title" id="emptyText">Bu axtarışa uyğun elan tapılmadı.</p>
+        <p>Başqa söz yoxla və ya filtrləri sıfırla. Yeni elanlar mütəmadi əlavə olunur.</p>
+        <button type="button" class="btn" id="showAll">Bütün elanlara bax</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== MƏSLƏHƏTLƏR ===== -->
+  <section class="band" id="meslehetler">
+    <div class="wrap">
+      <h2>İlk işə müraciət edərkən</h2>
+      <div class="tips">
+        <article class="tip">
+          <h3>Sadə CV hazırla</h3>
+          <p>Bir səhifə kifayətdir: adın, telefonun, təhsilin, bildiyin dillər və bacarıqların. Təcrübən yoxdursa, könüllü işlərini və öyrənməyə həvəsini yaz.</p>
+        </article>
+        <article class="tip">
+          <h3>Orijinal elanı oxu</h3>
+          <p>Hər elanda "Müraciət et" düyməsi səni rəsmi mənbəyə aparır. Şərtləri, yaş və dil tələblərini orada diqqətlə yoxla.</p>
+        </article>
+        <article class="tip tip--warn">
+          <h3>Pul istəyənə inanma</h3>
+          <p>Heç bir işəgötürən işə qəbul üçün səndən pul, "təlim haqqı" və ya kart məlumatı istəməməlidir. Belə tələb görsən, müraciət etmə.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== İŞƏGÖTÜRƏNLƏR ÜÇÜN (jobs.js-də SITE doldurulanda görünür) ===== -->
+  <section class="band band--dark" id="isegoturen" hidden>
+    <div class="wrap employer">
+      <div>
+        <h2>İşəgötürənsiniz?</h2>
+        <p>Təcrübəsiz işçi axtarırsınızsa, elanınızı bizə göndərin — lövhəyə əlavə edək.</p>
+      </div>
+      <div class="employer__links" id="contactLinks"></div>
+    </div>
+  </section>
+
+  <!-- ===== HAQQINDA ===== -->
+  <section class="band band--paper" id="haqqinda">
+    <div class="wrap about">
+      <h2>Haqqında</h2>
+      <p>İşə Başla təcrübəsi olmayan insanlara — tələbələrə, yeni məzunlara və həyatına yeni başlanğıc etmək istəyən hər kəsə — iş tapmağa kömək etmək üçün yaradılıb. Elanlar açıq iş saytlarından seçilir, hər biri yoxlanılır və orijinal mənbəyə keçidlə paylaşılır.</p>
+      <p class="about__small">Elanların məlumatı dəyişə bilər. Müraciətdən əvvəl orijinal elanı oxuyun. Vaxtı bitmiş elanlar lövhədən avtomatik götürülür.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span class="logo logo--small"><span class="logo__pin"></span><span>İşə <b>Başla</b></span></span>
+      <span>© <span id="year"></span> · Hamı üçün pulsuz</span>
+    </div>
+  </footer>
+
+  <!-- Əvvəl elanlar faylı, sonra əsas kod -->
+  <script src="jobs.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
