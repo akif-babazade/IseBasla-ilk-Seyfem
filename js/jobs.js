@@ -33,18 +33,27 @@
 */
 
 /*
-  İŞƏGÖTÜRƏNLƏR ÜÇÜN ƏLAQƏ
-  Buranı doldursan, saytda "İşəgötürənsiniz?" bölməsi görünəcək.
-  Boş qalsa, bölmə gizli qalır.
+  SAYTIN AYARLARI
+  Doldurduğun hər sahə saytda öz funksiyasını avtomatik işə salır.
+  Boş qalanlar gizli qalır. Ətraflı: README.md
 */
 const SITE = {
-  email: "",        // məsələn: "ise.basla@gmail.com" — "Problemi bildir" düymələri də bununla işləyir
+  email: "",        // məsələn: "ise.basla@gmail.com" — "İşəgötürənsiniz?" bölməsi və "Problemi bildir" düymələri
   whatsapp: "",     // məsələn: "994501234567" (ölkə kodu ilə, + işarəsiz)
- url: "https://akif-babazade.github.io/IseBasla-ilk-Seyfem/",
+  url: "https://akif-babazade.github.io/IseBasla-ilk-Seyfem/",
                     // (doldursan, WhatsApp paylaşımında saytın linki də göndərilir)
   goatcounter: "isebasla",  // GoatCounter kodu, məsələn: "isebasla" (ziyarətçi sayğacı üçün)
   telegram: "",     // Telegram kanalı, məsələn: "https://t.me/isebasla"
-  updated: "2026-12-06"  // elanları sonuncu dəfə yoxladığın tarix
+  updated: "2026-12-06",  // elanları sonuncu dəfə yoxladığın tarix
+
+  // GOOGLE SHEETS: elanları kodda yox, cədvəldə saxlamaq üçün.
+  // Cədvəli "Publish to web" → CSV kimi dərc et və linki bura yapışdır.
+  // Doldursan, sayt elanları cədvəldən oxuyur; boşdursa, aşağıdakı siyahıdan.
+  sheet: "",        // məsələn: "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
+
+  // GOOGLE FORMS: işəgötürənlər elanı forma ilə göndərsin.
+  // Doldursan, "İşəgötürənsiniz?" bölməsində "Elan formunu doldur" düyməsi görünür.
+  employerForm: ""  // məsələn: "https://forms.gle/abc123"
 };
 
 const jobs = [
