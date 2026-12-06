@@ -40,7 +40,7 @@
 const SITE = {
   email: "",        // məsələn: "ise.basla@gmail.com" — "Problemi bildir" düymələri də bununla işləyir
   whatsapp: "",     // məsələn: "994501234567" (ölkə kodu ilə, + işarəsiz)
-  url: "",          // saytın ünvanı, məsələn: "https://istifadeci-adin.github.io/ise-basla/"
+ url: "https://akif-babazade.github.io/IseBasla-ilk-Seyfem/",
                     // (doldursan, WhatsApp paylaşımında saytın linki də göndərilir)
   goatcounter: "isebasla",  // GoatCounter kodu, məsələn: "isebasla" (ziyarətçi sayğacı üçün)
   telegram: "",     // Telegram kanalı, məsələn: "https://t.me/isebasla"
