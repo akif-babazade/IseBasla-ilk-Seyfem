@@ -29,7 +29,7 @@
   Şəhər adını siyahıdakı kimi yaz: "Bakı", "Gəncə", "Sumqayıt"...
   Evdən iş üçün: "Uzaqdan (onlayn)"
 
-  Son yoxlama: 6 dekabr 2026
+  Son yoxlama: 6 dekabr 2026 (günorta)
 */
 
 /*
@@ -38,11 +38,94 @@
   Boş qalsa, bölmə gizli qalır.
 */
 const SITE = {
-  email: "",      // məsələn: "ise.basla@gmail.com"
-  whatsapp: ""    // məsələn: "994501234567" (ölkə kodu ilə, + işarəsiz)
+  email: "",        // məsələn: "ise.basla@gmail.com" — "Problemi bildir" düymələri də bununla işləyir
+  whatsapp: "",     // məsələn: "994501234567" (ölkə kodu ilə, + işarəsiz)
+  url: "",          // saytın ünvanı, məsələn: "https://istifadeci-adin.github.io/ise-basla/"
+                    // (doldursan, WhatsApp paylaşımında saytın linki də göndərilir)
+  goatcounter: "isebasla",  // GoatCounter kodu, məsələn: "isebasla" (ziyarətçi sayğacı üçün)
+  telegram: "",     // Telegram kanalı, məsələn: "https://t.me/isebasla"
+  updated: "2026-12-06"  // elanları sonuncu dəfə yoxladığın tarix
 };
 
 const jobs = [
+  {
+    title: "Mikrokredit üzrə təcrübəçi (Gəncə)",
+    company: "Bank of Baku",
+    sector: "Təcrübə proqramları",
+    city: "Gəncə",
+    salary: "Razılaşma ilə",
+    type: "Təcrübə proqramı",
+    experience: "Qeyd olunmayıb",
+    note: "Kəpəz rayonu, Nərimanov prospekti. Azərbaycan dili mükəmməl, MS Office orta səviyyədə.",
+    date: "2026-12-01",
+    deadline: "2026-12-31",
+    link: "https://www.hellojob.az/vakansiya/1-sayli-mikrokreditler-bolmesinin-resmilesdirme-uzre-tecrubecisi-1714"
+  },
+  {
+    title: "Mikrokredit üzrə təcrübəçi (Lənkəran)",
+    company: "Bank of Baku",
+    sector: "Təcrübə proqramları",
+    city: "Lənkəran",
+    salary: "Razılaşma ilə",
+    type: "Təcrübə proqramı",
+    experience: "Qeyd olunmayıb",
+    note: "H. Aslanov xiyabanı. Azərbaycan dili mükəmməl, MS Office orta səviyyədə.",
+    date: "2026-12-01",
+    deadline: "2026-12-31",
+    link: "https://www.hellojob.az/vakansiya/1-sayli-mikrokreditler-bolmesinin-resmilesdirme-uzre-tecrubecisi-1715"
+  },
+  {
+    title: "Xidmət bölməsinin kiçik eksperti",
+    company: "Bank of Baku",
+    sector: "Ofis və Bank",
+    city: "Xaçmaz",
+    salary: "Razılaşma ilə",
+    type: "Qeyd olunmayıb",
+    experience: "Qeyd olunmayıb",
+    note: "Elanda şəhər Xaçmaz, ünvan isə Şirvan göstərilib — müraciətdən əvvəl dəqiqləşdirin.",
+    date: "2026-12-01",
+    deadline: "2026-12-15",
+    link: "https://www.hellojob.az/vakansiya/xidmet-bolmesinin-kicik-eksperti-1723"
+  },
+  {
+    title: "Pərakəndə kredit məhsulları üzrə kiçik ekspert",
+    company: "Bank of Baku",
+    sector: "Ofis və Bank",
+    city: "Bakı",
+    salary: "Razılaşma ilə",
+    type: "Qeyd olunmayıb",
+    experience: "Üstünlükdür, şərt deyil",
+    note: "Atatürk prospekti. Bank sektorunda 6 ay təcrübə arzuolunandır, amma şərt deyil.",
+    date: "2026-12-01",
+    deadline: "2026-12-31",
+    link: "https://www.hellojob.az/vakansiya/perakende-kredit-mehsullari-sobesinin-kicik-eksperti-1717"
+  },
+  {
+    title: "Mühasibat təcrübəçisi",
+    company: "PASHA Life",
+    sector: "Təcrübə proqramları",
+    city: "Bakı",
+    salary: "Razılaşma ilə",
+    type: "Təcrübə proqramı",
+    experience: "Tələb olunmur",
+    note: "Maliyyə, mühasibat və ya iqtisadiyyat üzrə bakalavr, yaxşı Excel. ACCA üstünlükdür.",
+    date: "2026-11-26",
+    deadline: "2026-12-26",
+    link: "https://www.hellojob.az/vakansiya/accounting-intern-4121984216"
+  },
+  {
+    title: "Barista",
+    company: "VR Bee",
+    sector: "Xidmət",
+    city: "Bakı",
+    salary: "500 AZN-dən + bonus",
+    type: "Tam ştat",
+    experience: "Tələb olunmur",
+    note: "Nərgiz Mall, 12:00–21:00. Təhsil tələb olunmur. Elanda 19–27 yaş, yalnız xanım qeyd olunub.",
+    date: "2026-11-25",
+    deadline: "2026-12-30",
+    link: "https://www.hellojob.az/vakansiya/barista-sotrudnik-bara"
+  },
   {
     title: "Ekspeditor (su çatdırılması)",
     company: "GRAND REZERV",

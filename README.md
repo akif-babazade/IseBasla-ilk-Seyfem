@@ -30,10 +30,27 @@ Server, verilənlər bazası və ödəniş tələb etmir.
 3. Məlumatları dəyiş. Şəhər adını siyahıdakı kimi yaz (`"Bakı"`, `"Gəncə"`...). Sonda vergül qoymağı unutma.
 4. Yadda saxla, səhifəni yenilə.
 
-## İşəgötürən bölməsi
+## SITE ayarları (`jobs.js` faylının yuxarısında)
 
-`jobs.js` faylında `SITE` hissəsinə e-poçtunu və ya WhatsApp nömrəni yaz.
-Saytda "İşəgötürənsiniz?" bölməsi avtomatik görünəcək. Boş qalsa, bu bölmə gizli qalır.
+Doldurduğun hər sahə saytda öz funksiyasını avtomatik işə salır. Boş qalanlar gizli qalır.
+
+| Sahə | Nə işə salır |
+|---|---|
+| `email` | "İşəgötürənsiniz?" bölməsi və hər elanda "Problemi bildir" linki |
+| `whatsapp` | İşəgötürənlər üçün WhatsApp düyməsi |
+| `url` | "Saytı dostuna göndər" düyməsi; elan paylaşanda saytın linki də gedir |
+| `goatcounter` | Ziyarətçi sayğacı |
+| `telegram` | "Yeni elanlar Telegram-da" düyməsi (`https://t.me/...` ilə başlamalıdır) |
+| `updated` | Saytda göstərilən "Son yenilənmə" tarixi |
+
+## Ziyarətçi sayğacı (GoatCounter, pulsuz)
+
+1. goatcounter.com → **Sign up**. "Code" xanasına qısa ad yaz (məsələn `isebasla`).
+2. `jobs.js`-də `goatcounter: "isebasla"` yaz və faylı GitHub-a yüklə.
+3. Statistikaya baxmaq üçün: `https://isebasla.goatcounter.com` (öz kodunla) — öz e-poçt və şifrənlə gir.
+
+Sayğac yalnız GitHub-dakı saytda işləyir (claude.ai linkində xarici skriptlər bloklanır).
+Cookie istifadə etmir və şəxsi məlumat toplamır; saytda bu barədə "Məxfilik" qeydi avtomatik görünür.
 
 ## Pulsuz necə yayımlayım? (GitHub Pages)
 

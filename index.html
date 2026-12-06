@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>İşə Başla — Təcrübəsiz iş elanları</title>
   <meta name="description" content="Təcrübə tələb etməyən iş elanları bütün Azərbaycan üzrə: satış, xidmət, anbar, call-mərkəz, təcrübə proqramları. Pulsuz.">
+  <meta name="theme-color" content="#2d2118">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="az_AZ">
+  <meta property="og:title" content="İşə Başla — Təcrübəsiz iş elanları">
+  <meta property="og:description" content="İlk işini burada tap: təcrübə tələb etməyən iş elanları bütün Azərbaycan üzrə. Pulsuz.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d2118'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23d9431c'/%3E%3Ccircle cx='13.5' cy='13.5' r='2.4' fill='%23ffffff' fill-opacity='.7'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap">
@@ -43,6 +49,7 @@
       </form>
 
       <p class="hero__stats" id="stats"></p>
+      <div class="hero__actions" id="heroActions" hidden></div>
     </div>
   </section>
 
@@ -67,6 +74,7 @@
             <option value="deadline">Son tarixi yaxın olanlar</option>
           </select>
           <label class="toggle"><input type="checkbox" id="noExp"> Yalnız təcrübə tələb etməyənlər</label>
+          <button type="button" class="toggle toggle--btn" id="savedOnly" aria-pressed="false">Saxladıqlarım <span class="saved-count" id="savedCount">0</span></button>
           <button type="button" class="link" id="reset" hidden>Filtrləri sıfırla</button>
         </div>
       </div>
@@ -75,6 +83,10 @@
 
       <!-- Elan kartları JavaScript ilə doldurulur -->
       <div class="notices" id="list"></div>
+
+      <div class="more">
+        <button type="button" class="btn more__btn" id="more" hidden>Daha çox göstər</button>
+      </div>
 
       <div class="empty" id="empty" hidden>
         <p class="empty__title" id="emptyText">Bu axtarışa uyğun elan tapılmadı.</p>
@@ -122,13 +134,18 @@
     <div class="wrap about">
       <h2>Haqqında</h2>
       <p>İşə Başla təcrübəsi olmayan insanlara — tələbələrə, yeni məzunlara və həyatına yeni başlanğıc etmək istəyən hər kəsə — iş tapmağa kömək etmək üçün yaradılıb. Elanlar açıq iş saytlarından seçilir, hər biri yoxlanılır və orijinal mənbəyə keçidlə paylaşılır.</p>
+      <p>İşə Başla elanların müəllifi deyil və işəgötürənlərin adından çıxış etmir. Hər elan qısa şəkildə öz sözlərimizlə yazılır və orijinal elana keçid verilir.</p>
       <p class="about__small">Elanların məlumatı dəyişə bilər. Müraciətdən əvvəl orijinal elanı oxuyun. Vaxtı bitmiş elanlar lövhədən avtomatik götürülür.</p>
+      <h3>Məxfilik</h3>
+      <p class="about__small" id="privacy">Bu sayt sizdən ad, telefon, e-poçt və ya CV kimi heç bir şəxsi məlumat toplamır. "Yadda saxla" ilə seçdiyiniz elanlar yalnız sizin cihazınızda, bu brauzerdə qalır və heç yerə göndərilmir.</p>
+      <p class="about__small" id="reportNote" hidden>Yanlış, köhnəlmiş və ya şübhəli elan görsəniz, <a id="reportMail" href="#">bizə yazın</a> — yoxlayıb siləcəyik.</p>
     </div>
   </section>
 
   <footer class="foot">
     <div class="wrap foot__in">
       <span class="logo logo--small"><span class="logo__pin"></span><span>İşə <b>Başla</b></span></span>
+      <span>Elan mənbələri: hellojob.az, smartjob.az</span>
       <span>© <span id="year"></span> · Hamı üçün pulsuz</span>
     </div>
   </footer>

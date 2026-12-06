@@ -29,6 +29,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }  /* gizlədilən element həmişə gizli qalsın */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; }
 a { color: inherit; }
@@ -93,6 +94,9 @@ a { color: inherit; }
 .search select { border-left: 1px solid var(--line); border-radius: 0; cursor: pointer; }
 .search select option, .search select optgroup { color: #211a14; background: #fff; }
 .hero__stats { margin: 16px 0 0; color: #d8c8b3; font-size: 14px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn--light { background: #fff7ef; color: #2d2118; }
+.btn--line { background: transparent; color: #fff; border: 1px solid #ffffff55; }
 
 /* ===== Elan lövhəsi ===== */
 .board {
@@ -136,6 +140,10 @@ a { color: inherit; }
   border: 1px solid var(--line); border-radius: 10px; font-size: 15px; cursor: pointer;
 }
 .toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.toggle--btn { background: transparent; color: var(--ink); font: 15px var(--body); }
+.toggle--btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.saved-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--line); color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; }
+.toggle--btn[aria-pressed="true"] .saved-count { background: var(--paper); }
 .link { margin-left: auto; min-height: 44px; border: 0; background: none; color: var(--accent); font: 600 15px var(--body); cursor: pointer; }
 
 .count {
@@ -163,6 +171,13 @@ a { color: inherit; }
 }
 .notice__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .tag { font-size: 13px; font-weight: 600; color: var(--muted); }
+.head__right { display: inline-flex; align-items: center; gap: 8px; }
+.save {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--muted); font: 600 13px var(--body); cursor: pointer; white-space: nowrap;
+}
+.save:hover { border-color: var(--accent); color: var(--accent); }
+.save[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
 .badge { padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; }
 .notice h3 { margin: 0 0 4px; font: 700 20px/1.2 var(--head); text-wrap: balance; }
 .co { margin: 0 0 14px; color: var(--muted); }
@@ -180,6 +195,13 @@ a { color: inherit; }
 .due.is-urgent { color: var(--accent); font-weight: 700; }
 .actions { display: flex; gap: 8px; }
 .share { padding: 0 14px; font-size: 14px; }
+
+.report { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.report:hover { color: var(--accent); }
+
+.more { margin-top: 44px; text-align: center; }
+.more__btn { background: var(--paper); color: var(--ink); padding: 0 26px; box-shadow: 0 8px 18px -10px #3a240fb0; }
+.more__btn:hover { filter: none; background: var(--ink); color: var(--paper); }
 
 .empty { max-width: 540px; margin: 0 auto; padding: 36px 24px; border-radius: var(--radius); background: var(--paper); text-align: center; }
 .empty__title { margin: 0 0 6px; font: 700 20px var(--head); }
@@ -204,6 +226,7 @@ a { color: inherit; }
 
 .band--paper { background: var(--paper); border-top: 1px solid var(--line); }
 .about p { max-width: 70ch; margin: 0 0 12px; }
+.about h3 { margin: 26px 0 8px; font: 700 19px var(--head); }
 .about__small { color: var(--muted); font-size: 15px; }
 
 .foot { background: var(--frame); color: #cdbca6; font-size: 14px; }
@@ -214,7 +237,12 @@ a { color: inherit; }
 @media (max-width: 700px) {
   .search { grid-template-columns: minmax(0, 1fr); }
   .search select { border-left: 0; border-top: 1px solid var(--line); }
-  .row select, .toggle { flex: 1 1 100%; }
+  /* Sahə düymələri telefonda bir sətirdə, yana sürüşür */
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .row select { flex: 1 1 calc(50% - 5px); }
+  .toggle { flex: 1 1 100%; }
   .link { margin-left: 0; }
   .nav { gap: 14px; font-size: 15px; }
 }

@@ -122,9 +122,36 @@ const ui = {
   form: $("searchForm"), q: $("q"), city: $("city"), type: $("type"), sort: $("sort"),
   noExp: $("noExp"), sectors: $("sectors"), list: $("list"), count: $("count"),
   empty: $("empty"), emptyText: $("emptyText"), reset: $("reset"), showAll: $("showAll"),
-  stats: $("stats")
+  stats: $("stats"), more: $("more"),
+  savedOnly: $("savedOnly"), savedCount: $("savedCount")
 };
 let activeSector = "";
+
+// Bir dəfəyə neçə elan göstərilsin (qalanı "Daha çox göstər" ilə açılır)
+const PAGE_SIZE = 12;
+let shown = PAGE_SIZE;
+
+// jobs.js-dəki SITE ayarları (yoxdursa boş)
+const CONFIG = typeof SITE !== "undefined" ? SITE : {};
+
+// ===== Saxlanılan elanlar =====
+// Yalnız bu brauzerdə (localStorage) saxlanılır, heç yerə göndərilmir.
+const SAVE_KEY = "iseBasla.saved";
+function loadSaved() {
+  try { return new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]")); }
+  catch { return new Set(); }
+}
+function storeSaved() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch { /* brauzer icazə vermir */ }
+}
+let saved = loadSaved();
+let onlySaved = false;
+
+function updateSavedCount() {
+  const n = activeJobs.filter(job => saved.has(job.link)).length;
+  ui.savedCount.textContent = n;
+  ui.savedOnly.setAttribute("aria-pressed", String(onlySaved));
+}
 
 // ===== 6. Şəhər siyahısı =====
 function fillCities() {
@@ -169,6 +196,7 @@ function getFiltered() {
     (!city || job.city === city) &&
     (!type || job.type === type) &&
     (!onlyNoExp || NO_EXP_VALUES.includes(job.experience)) &&
+    (!onlySaved || saved.has(job.link)) &&
     words.every(word => job._text.includes(word))
   );
 
@@ -182,7 +210,7 @@ function getFiltered() {
 }
 
 function hasFilters() {
-  return Boolean(ui.q.value.trim() || ui.city.value || ui.type.value || ui.noExp.checked || activeSector);
+  return Boolean(ui.q.value.trim() || ui.city.value || ui.type.value || ui.noExp.checked || activeSector || onlySaved);
 }
 
 // ===== 9. Bir elan kartı =====
@@ -194,16 +222,31 @@ function dueText(job) {
   return `<span class="due">Son tarix: ${formatDate(job.deadline)}</span>`;
 }
 
+function saveButton(job) {
+  const on = saved.has(job.link);
+  return `<button type="button" class="save" data-link="${esc(job.link)}" aria-pressed="${on}"
+    aria-label="${esc(job.title)} elanını yadda saxla">${on ? "Saxlanıb ✓" : "Yadda saxla"}</button>`;
+}
+
 function cardHTML(job, i) {
-  const shareText = `${job.title} — ${job.company}, ${job.city}. Maaş: ${job.salary}. Ətraflı: ${job.link}`;
+  let shareText = `${job.title} — ${job.company}, ${job.city}. Maaş: ${job.salary}. Ətraflı: ${job.link}`;
+  if (CONFIG.url) shareText += `\n\nDaha çox təcrübəsiz iş: ${CONFIG.url}`;
   const shareLink = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+  // "Problemi bildir" yalnız SITE.email doldurulanda görünür
+  const reportLink = CONFIG.email
+    ? `mailto:${CONFIG.email}?subject=` + encodeURIComponent(`Elan haqqında: ${job.title} — ${job.company}`)
+    : "";
 
   return `
     <article class="notice" style="--pin:${colorOf(job.sector)};--tilt:${TILTS[i % TILTS.length]}deg">
       <span class="pin" aria-hidden="true"></span>
       <div class="notice__head">
         <span class="tag">${esc(job.sector)}</span>
-        ${isNew(job) ? '<span class="badge">Yeni</span>' : ""}
+        <span class="head__right">
+          ${isNew(job) ? '<span class="badge">Yeni</span>' : ""}
+          ${saveButton(job)}
+        </span>
       </div>
       <h3>${esc(job.title)}</h3>
       <p class="co">${esc(job.company)}</p>
@@ -222,14 +265,23 @@ function cardHTML(job, i) {
           <a class="btn" href="${esc(job.link)}" target="_blank" rel="noopener">Müraciət et</a>
         </div>
       </div>
+      ${reportLink ? `<a class="report" href="${esc(reportLink)}">Problemi bildir</a>` : ""}
     </article>`;
 }
 
 // ===== 10. Lövhəni çəkirik =====
-function render() {
+// more = true olanda əvvəlki kartlar saxlanılır və növbəti 12 əlavə olunur
+function render(more = false) {
+  shown = more ? shown + PAGE_SIZE : PAGE_SIZE;
   const list = getFiltered();
+  const visible = list.slice(0, shown);
 
-  ui.list.innerHTML = list.map(cardHTML).join("");
+  ui.list.innerHTML = visible.map(cardHTML).join("");
+
+  const left = list.length - visible.length;
+  ui.more.hidden = left <= 0;
+  ui.more.textContent = `Daha çox göstər (${left} elan qalıb)`;
+
   ui.count.textContent = hasFilters()
     ? `${list.length} elan tapıldı (cəmi ${activeJobs.length})`
     : `Lövhədə ${activeJobs.length} aktiv elan`;
@@ -239,9 +291,11 @@ function render() {
 
   if (list.length === 0) {
     const city = ui.city.value;
-    ui.emptyText.textContent = city && !activeJobs.some(j => j.city === city)
-      ? `${city} üçün hələ elan yoxdur.`
-      : "Bu axtarışa uyğun elan tapılmadı.";
+    ui.emptyText.textContent = onlySaved && ui.savedCount.textContent === "0"
+      ? "Hələ heç bir elan saxlamamısan. Bəyəndiyin elanda \"Yadda saxla\" düyməsini bas."
+      : city && !activeJobs.some(j => j.city === city)
+        ? `${city} üçün hələ elan yoxdur.`
+        : "Bu axtarışa uyğun elan tapılmadı.";
   }
 }
 
@@ -252,17 +306,41 @@ function resetAll() {
   ui.type.value = "";
   ui.sort.value = "new";
   ui.noExp.checked = false;
+  onlySaved = false;
+  updateSavedCount();
   renderSectors();
   render();
 }
 
 // ===== 11. İstifadəçi hərəkətləri =====
-ui.q.addEventListener("input", debounce(render, 150));
-[ui.city, ui.type, ui.sort, ui.noExp].forEach(control => control.addEventListener("change", render));
+const update = () => render(false);
+ui.q.addEventListener("input", debounce(update, 150));
+[ui.city, ui.type, ui.sort, ui.noExp].forEach(control => control.addEventListener("change", update));
+ui.more.addEventListener("click", () => render(true));
+
+ui.savedOnly.addEventListener("click", () => {
+  onlySaved = !onlySaved;
+  updateSavedCount();
+  update();
+});
+
+// "Yadda saxla" düyməsi (bütün kartlar üçün bir dinləyici)
+ui.list.addEventListener("click", event => {
+  const button = event.target.closest(".save");
+  if (!button) return;
+  const link = button.dataset.link;
+  if (saved.has(link)) saved.delete(link); else saved.add(link);
+  storeSaved();
+  updateSavedCount();
+  if (onlySaved) { update(); return; }
+  const on = saved.has(link);
+  button.setAttribute("aria-pressed", String(on));
+  button.textContent = on ? "Saxlanıb ✓" : "Yadda saxla";
+});
 
 ui.form.addEventListener("submit", event => {
   event.preventDefault();
-  render();
+  update();
   ui.q.blur(); // telefonda klaviaturanı bağlayır
   $("elanlar").scrollIntoView();
 });
@@ -279,21 +357,47 @@ ui.reset.addEventListener("click", resetAll);
 ui.showAll.addEventListener("click", resetAll);
 
 // ===== 12. İşəgötürən bölməsi (jobs.js-də SITE doldurulubsa) =====
-if (typeof SITE !== "undefined" && (SITE.email || SITE.whatsapp)) {
+if (CONFIG.email || CONFIG.whatsapp) {
   const links = [];
-  if (SITE.whatsapp) {
-    const number = String(SITE.whatsapp).replace(/\D/g, "");
+  if (CONFIG.whatsapp) {
+    const number = String(CONFIG.whatsapp).replace(/\D/g, "");
     links.push(`<a class="btn" href="https://wa.me/${esc(number)}" target="_blank" rel="noopener">WhatsApp: +${esc(number)}</a>`);
   }
-  if (SITE.email) {
-    links.push(`<a class="btn btn--ghost" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`);
+  if (CONFIG.email) {
+    links.push(`<a class="btn btn--ghost" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
+    $("reportMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Elan haqqında şikayət");
+    $("reportNote").hidden = false;
   }
   $("contactLinks").innerHTML = links.join("");
   $("isegoturen").hidden = false;
 }
 
+// ===== 12b. Ziyarətçi sayğacı (jobs.js-də SITE.goatcounter doldurulanda) =====
+if (/^[a-z0-9-]+$/.test(CONFIG.goatcounter || "")) {
+  const counter = document.createElement("script");
+  counter.async = true;
+  counter.src = "https://gc.zgo.at/count.js";
+  counter.dataset.goatcounter = `https://${CONFIG.goatcounter}.goatcounter.com/count`;
+  document.body.appendChild(counter);
+  $("privacy").textContent += " Ziyarətçi sayı GoatCounter ilə anonim hesablanır: cookie istifadə olunmur, kimin baxdığı bilinmir.";
+}
+
+// ===== 12c. Saytı paylaş və Telegram kanalı (SITE.url / SITE.telegram doldurulanda) =====
+const heroLinks = [];
+if (/^https:\/\//.test(CONFIG.url || "")) {
+  const text = "Təcrübə tələb etməyən iş elanları — pulsuz: " + CONFIG.url;
+  heroLinks.push(`<a class="btn btn--light" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Saytı dostuna göndər</a>`);
+}
+if (/^https:\/\/t\.me\//.test(CONFIG.telegram || "")) {
+  heroLinks.push(`<a class="btn btn--line" href="${esc(CONFIG.telegram)}" target="_blank" rel="noopener">Yeni elanlar Telegram-da</a>`);
+}
+if (heroLinks.length) {
+  $("heroActions").innerHTML = heroLinks.join("");
+  $("heroActions").hidden = false;
+}
+
 // ===== 13. Başlanğıc =====
-const latest = activeJobs.reduce((max, j) => (j.date > max ? j.date : max), "");
+const latest = CONFIG.updated || activeJobs.reduce((max, j) => (j.date > max ? j.date : max), "");
 const sectorCount = Object.keys(countBy(activeJobs, "sector")).length;
 ui.stats.textContent = `${activeJobs.length} aktiv elan · ${sectorCount} sahə` +
   (latest ? ` · Son yenilənmə: ${formatDate(latest)}` : "");
@@ -301,6 +405,7 @@ $("year").textContent = new Date().getFullYear();
 
 fillCities();
 renderSectors();
+updateSavedCount();
 render();
 
 }
