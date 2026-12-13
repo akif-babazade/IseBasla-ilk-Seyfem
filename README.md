@@ -65,7 +65,7 @@ Doldurduğun hər sahə saytda öz funksiyasını avtomatik işə salır. Boş q
 ## Google Sheets: elanları cədvəldə saxla (pulsuz)
 
 1. sheets.google.com → yeni boş cədvəl.
-2. **Fayl → İdxal et → Yüklə** (File → Import → Upload) və `data/elanlar.csv` faylını seç. Hazırkı 36 elan cədvələ düşəcək.
+2. **Fayl → İdxal et → Yüklə** (File → Import → Upload) və `data/elanlar.csv` faylını seç. Hazırkı 40 elan cədvələ düşəcək.
 3. Başlıqları dəyişmə: `Vəzifə, Şirkət, Sahə, Şəhər, Maaş, İş növü, Təcrübə, Qeyd, Dərc tarixi, Son tarix, Link`.
    Tarixi `2026-12-06` və ya `06.12.2026` kimi yaz. Link `https://` ilə başlamalıdır.
 4. **Fayl → Paylaş → Vebdə dərc et** (File → Share → Publish to web). "Bütün sənəd" yerinə vərəqi seç, formatı **CSV** et, **Dərc et**.

@@ -29,7 +29,7 @@
   Şəhər adını siyahıdakı kimi yaz: "Bakı", "Gəncə", "Sumqayıt"...
   Evdən iş üçün: "Uzaqdan (onlayn)"
 
-  Son yoxlama: 6 dekabr 2026 (günorta)
+  Son yoxlama: 13 dekabr 2026 (axşam)
 */
 
 /*
@@ -44,7 +44,7 @@ const SITE = {
                     // (doldursan, WhatsApp paylaşımında saytın linki də göndərilir)
   goatcounter: "isebasla",  // GoatCounter kodu, məsələn: "isebasla" (ziyarətçi sayğacı üçün)
   telegram: "",     // Telegram kanalı, məsələn: "https://t.me/isebasla"
-  updated: "2026-12-06",  // elanları sonuncu dəfə yoxladığın tarix
+  updated: "2026-12-13",  // elanları sonuncu dəfə yoxladığın tarix
 
   // GOOGLE SHEETS: elanları kodda yox, cədvəldə saxlamaq üçün.
   // Cədvəli "Publish to web" → CSV kimi dərc et və linki bura yapışdır.
@@ -57,6 +57,58 @@ const SITE = {
 };
 
 const jobs = [
+  {
+    title: "Satış təmsilçisi",
+    company: "Can Telecom",
+    sector: "Satış",
+    city: "Bakı",
+    salary: "500 AZN + satış bonusu",
+    type: "Tam ştat",
+    experience: "Tələb olunmur",
+    note: "Nərimanov, telefon mağazası. Təhsil tələb olunmur. Elanda xanım satıcı axtarılır; mağazanın sosial şəbəkə səhifəsinə də baxmaq lazımdır.",
+    date: "2026-12-12",
+    deadline: "2027-01-11",
+    link: "https://www.hellojob.az/vakansiya/satis-temsilcisi-17918402"
+  },
+  {
+    title: "Qeydiyyatçı (resepşn)",
+    company: "Home Boutique Hotel",
+    sector: "Xidmət",
+    city: "Bakı",
+    salary: "600 AZN + bonuslar",
+    type: "Tam ştat",
+    experience: "Tələb olunmur",
+    note: "Şirkət hotel sistemləri üzrə təlim keçir. Azərbaycan dili əla, ingilis dili ən azı B2. Növbə 12:00–22:00, həftədə 1 istirahət.",
+    date: "2026-12-11",
+    deadline: "2027-01-15",
+    link: "https://www.hellojob.az/vakansiya/qeydiyyatci-17918379"
+  },
+  {
+    title: "HR üzrə Karyera Proqramı",
+    company: "Port Education Center",
+    sector: "Təcrübə proqramları",
+    city: "Bakı",
+    salary: "Qeyd olunmayıb",
+    type: "Təcrübə proqramı",
+    experience: "Qeyd olunmayıb",
+    note: "Tələblər elanda yazılmayıb. Müraciət xarici Google Form vasitəsilə edilir.",
+    date: "2026-12-08",
+    deadline: "",
+    link: "https://smartjob.az/vakansiyalar/hr-uzre-karyera-proqrami-mxei5u1t"
+  },
+  {
+    title: "Xidmətçi",
+    company: "Ibis Baku City",
+    sector: "Xidmət",
+    city: "Bakı",
+    salary: "Razılaşma ilə",
+    type: "Tam ştat",
+    experience: "Qeyd olunmayıb",
+    note: "Tələblər elanda yazılmayıb — müraciətdən əvvəl təcrübə şərtini dəqiqləşdirin.",
+    date: "2026-12-11",
+    deadline: "",
+    link: "https://smartjob.az/vakansiyalar/xidmetci-mxiykg2p"
+  },
   {
     title: "Mikrokredit üzrə təcrübəçi (Gəncə)",
     company: "Bank of Baku",
